@@ -10,8 +10,8 @@ export default function Footer() {
     <footer className="border-t border-line bg-navy text-white">
       <div className="container-page grid grid-cols-1 gap-9 py-12 sm:py-14 lg:grid-cols-4 lg:gap-10 lg:py-16">
         <div>
-          <div className="mb-4 w-fit rounded-md bg-white/5 p-2">
-            <Logo className="h-8 w-auto brightness-0 invert" />
+          <div className="mb-4 w-fit rounded-md bg-white p-2">
+            <Logo className="h-8 w-auto" />
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/70">{site.description}</p>
         </div>
@@ -46,7 +46,7 @@ export default function Footer() {
         <div className="min-w-0 border-t border-white/10 pt-6 lg:border-0 lg:pt-0">
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-white/50">Kontak</h3>
           <ul className="space-y-2.5 text-sm text-white/80">
-            <li>{site.contact.address}</li>
+            <li><strong>Registered Office</strong><br/>{site.contact.address}<br/><span className="text-white/60">{site.contact.officeNote}</span></li>
             <li className="min-w-0"><a href={`mailto:${site.contact.email}`} className="break-all hover:text-white">{site.contact.email}</a></li>
             <li><a href={`https://wa.me/${site.contact.whatsappLink}`} className="hover:text-white">{site.contact.whatsapp}</a></li>
             <li className="flex flex-wrap gap-x-5 gap-y-2 pt-2">

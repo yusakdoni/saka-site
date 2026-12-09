@@ -3,6 +3,7 @@ import { articles } from "@/content/insights";
 import ArticleCard from "@/components/ArticleCard";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/insights" },
   title: "Insights",
   description: "Artikel seputar ERP, business intelligence, AI & automation, dan transformasi digital.",
 };

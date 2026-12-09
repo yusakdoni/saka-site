@@ -25,7 +25,7 @@ export const aiAssistantFallbackFaq = [
   {
     keywords: ["erp", "sistem", "manajemen"],
     answer:
-      "SAKA membangun sistem ERP modular yang disesuaikan dengan proses bisnis Anda — mulai dari inventori hingga laporan manajemen. Lihat detail di halaman Layanan > Sistem ERP.",
+      "ERP kompleks belum ditawarkan sebagai layanan siap implementasi. Kami dapat menerima inquiry untuk evaluasi kebutuhan.",
   },
   {
     keywords: ["website", "web"],
@@ -40,7 +40,7 @@ export const aiAssistantFallbackFaq = [
   {
     keywords: ["ai", "otomasi", "automation", "chatbot"],
     answer:
-      "SAKA merancang otomasi proses bisnis dan AI agent yang dapat diintegrasikan dengan sistem yang relevan sesuai kebutuhan proyek. Lihat halaman Layanan > AI & Business Automation.",
+      "Otomasi dan AI kompleks masih memerlukan validasi kapabilitas dan ruang lingkup sebelum penawaran.",
   },
   {
     keywords: ["harga", "biaya", "price", "budget"],

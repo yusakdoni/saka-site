@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Kebijakan Privasi",
   description: "Kebijakan privasi SAKA Ananta Solusindo mengenai pengumpulan dan penggunaan data pengguna.",
 };

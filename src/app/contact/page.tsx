@@ -5,7 +5,8 @@ import { site } from "@/content/site";
 import { generalFaq } from "@/content/faq";
 
 export const metadata: Metadata = {
-  title: "Kontak",
+  title: "Kontak & Permintaan Penawaran",
+  alternates: { canonical: "/contact" },
   description: "Ceritakan kebutuhan bisnis Anda dan konsultasikan solusi teknologi yang tepat bersama SAKA.",
 };
 
@@ -38,11 +39,11 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <MessageCircle size={18} className="mt-0.5 shrink-0 text-accent" />
-                  <a href={`https://wa.me/${site.contact.whatsappLink}`} className="hover:text-accent">{site.contact.whatsapp}</a>
+                  <a href={`https://wa.me/${site.contact.whatsappLink}?text=${encodeURIComponent("Halo SAKA, saya ingin mendiskusikan kebutuhan bisnis.")}`} className="hover:text-accent">{site.contact.whatsapp}</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin size={18} className="mt-0.5 shrink-0 text-accent" />
-                  {site.contact.address}
+                  <div><strong>Registered Office</strong><p>{site.contact.address}</p><p className="mt-2 text-muted">{site.contact.officeNote}</p></div>
                 </li>
               </ul>
             </div>

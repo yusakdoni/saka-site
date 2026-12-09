@@ -1,33 +1,8 @@
 import type { Metadata } from "next";
 import { services } from "@/content/services";
 import ServiceCard from "@/components/ServiceCard";
-
-export const metadata: Metadata = {
-  title: "Layanan",
-  description:
-    "Solusi ERP, web development, business intelligence, AI & automation, system integration, IT consulting, managed IT, dan IT procurement dari SAKA.",
-};
-
-export default function ServicesPage() {
-  return (
-    <div className="section-y">
-      <div className="container-page">
-        <div className="mb-12 max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">Layanan</p>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight text-ink md:text-5xl">
-            Solusi Terintegrasi untuk Setiap Kebutuhan Bisnis
-          </h1>
-          <p className="text-base leading-relaxed text-muted md:text-lg">
-            Kami tidak menjual teknologi untuk teknologinya sendiri. Setiap layanan dirancang untuk
-            menjawab masalah bisnis yang nyata.
-          </p>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <ServiceCard key={s.slug} service={s} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+import BusinessDivisions from "@/components/BusinessDivisions";
+export const metadata: Metadata = {title:"Produk & Layanan",description:"Website perusahaan, dashboard dan pengadaan perangkat IT berbasis pesanan. Lini fasilitas dalam pengembangan.",alternates:{canonical:"/services"}};
+export default function ServicesPage(){
+ return <><section className="container-page py-12 md:py-20"><h1 className="mb-4 text-4xl font-bold text-ink md:text-5xl">Produk & Layanan</h1><p className="max-w-2xl text-muted">Pilih kebutuhan bisnis Anda. Penawaran hanya diberikan setelah ruang lingkup, ketersediaan dan kelayakan dikonfirmasi.</p></section><BusinessDivisions/><div className="container-page section-y space-y-12"><section id="it" className="scroll-mt-24"><h2 className="mb-5 text-2xl font-bold text-ink">IT Solutions</h2><div className="grid gap-6 sm:grid-cols-2">{services.filter(s=>s.slug!=="it-procurement").map(s=><ServiceCard key={s.slug} service={s}/>)}</div></section><section id="procurement" className="scroll-mt-24"><h2 className="mb-5 text-2xl font-bold text-ink">General Procurement & Trading</h2><div className="grid gap-6 sm:grid-cols-2">{services.filter(s=>s.slug==="it-procurement").map(s=><ServiceCard key={s.slug} service={s}/>)}</div></section></div></>
 }

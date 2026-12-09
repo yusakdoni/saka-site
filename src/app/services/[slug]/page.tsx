@@ -10,9 +10,9 @@ import ServiceCard from "@/components/ServiceCard";
 type Props = { params: Promise<{ slug: string }> };
 
 const seoTitles: Record<string, string> = {
-  erp: "Jasa Pembuatan Sistem ERP Custom untuk Perusahaan",
+
   "web-development": "Jasa Pembuatan Website Perusahaan & Web Development",
-  "business-intelligence": "Jasa Dashboard Bisnis & Business Intelligence",
+  "business-intelligence": "Dashboard & Reporting — Validasi Kebutuhan",
   "ai-automation": "Jasa AI & Otomatisasi Bisnis untuk Perusahaan",
   "system-integration": "Jasa Integrasi Sistem & API Perusahaan",
   "it-consulting": "Konsultan IT Perusahaan & Digitalisasi Bisnis",
@@ -51,7 +51,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
     {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
-    <section className="border-b border-line bg-soft"><div className="container-page py-16 md:py-24"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent"><ServiceIcon icon={service.icon} size={24}/></div><h1 className="mb-4 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">{seoTitles[slug] ?? service.title}</h1><p className="max-w-2xl text-base leading-relaxed text-muted md:text-lg">{service.heroDescription}</p><Link href="/contact" className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-cobalt">Ceritakan Kebutuhan Anda<ArrowRight size={16}/></Link></div></section>
+    <section className="border-b border-line bg-soft"><div className="container-page py-16 md:py-24"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent"><ServiceIcon icon={service.icon} size={24}/></div><h1 className="mb-4 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">{seoTitles[slug] ?? service.title}</h1><p className="max-w-2xl text-base leading-relaxed text-muted md:text-lg">{service.heroDescription}</p><a href={`https://wa.me/${site.contact.whatsappLink}?text=${encodeURIComponent("Halo SAKA, saya ingin mendiskusikan " + service.title)}`} className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-cobalt">Discuss Your Requirements<ArrowRight size={16}/></a></div></section>
     <section className="section-y"><div className="container-page grid gap-16 lg:grid-cols-3"><div className="space-y-12 lg:col-span-2">
       <div><h2 className="mb-3 text-xl font-semibold text-ink">Masalah yang Bisa Kami Bantu</h2><p className="leading-relaxed text-muted">{service.problem}</p></div>
       <div><h2 className="mb-3 text-xl font-semibold text-ink">Solusi yang Dikerjakan</h2><p className="leading-relaxed text-muted">{service.solution}</p></div>

@@ -3,7 +3,8 @@ import { credibilityPillars } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
-  description: "SAKA Ananta Solusindo — perusahaan solusi teknologi bisnis yang lean, modern, dan berorientasi hasil.",
+  description: "PT SAKA Ananta Solusindo — solusi IT, pengadaan berbasis order, dan pengembangan layanan fasilitas.",
+  alternates: { canonical: "/about" },
 };
 
 const principles = [
@@ -36,11 +37,10 @@ export default function AboutPage() {
         <div className="container-page py-16 md:py-24">
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">Tentang Kami</p>
           <h1 className="mb-6 max-w-2xl text-4xl font-bold tracking-tight text-ink md:text-5xl">
-            Kami membantu bisnis menyelesaikan masalah menggunakan teknologi yang tepat.
+            Mitra solusi bisnis yang praktis dan bertanggung jawab.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            SAKA tidak sekadar membuat teknologi. Kami membantu bisnis menyelesaikan masalah
-            menggunakan teknologi yang tepat — mulai dari sistem operasional, data, hingga otomasi.
+            SAKA berfokus pada solusi IT dan pengadaan berbasis pesanan serta mengembangkan lini pemeliharaan fasilitas secara bertahap.
           </p>
         </div>
       </section>
@@ -50,9 +50,7 @@ export default function AboutPage() {
           <div>
             <h2 className="mb-4 text-2xl font-bold tracking-tight text-ink">Siapa Kami</h2>
             <p className="mb-4 leading-relaxed text-muted">
-              SAKA Ananta Solusindo adalah perusahaan solusi teknologi bisnis yang berfokus pada
-              penyelesaian masalah operasional, data, dan pertumbuhan melalui pendekatan yang praktis
-              dan terukur.
+              PT SAKA Ananta Solusindo adalah badan usaha terdaftar di Jakarta Selatan. Kami memulai dari kebutuhan bisnis, menyepakati ruang lingkup, dan mengendalikan kualitas hasil.
             </p>
             <p className="leading-relaxed text-muted">
               Kami beroperasi secara lean dan memanfaatkan AI untuk membantu mempercepat proses
@@ -75,6 +73,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="section-y bg-soft"><div className="container-page"><h2 className="mb-4 text-2xl font-bold text-ink">Identitas Perusahaan</h2><p className="text-muted">PT SAKA Ananta Solusindo · Registered Office: Jakarta Selatan · NIB terbit 12 November 2026.</p><p className="mt-3 text-muted">Komitmen kami: kebutuhan yang jelas, penawaran transparan, dan pekerjaan sesuai kapasitas serta persyaratan yang berlaku.</p></div></section>
       <section className="section-y bg-soft">
         <div className="container-page">
           <h2 className="mb-10 text-2xl font-bold tracking-tight text-ink">Prinsip Operasional</h2>

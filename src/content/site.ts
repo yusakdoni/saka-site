@@ -1,17 +1,17 @@
 export const site = {
-  name: "SAKA Ananta Solusindo",
+  name: "PT SAKA Ananta Solusindo",
   shortName: "SAKA",
   domain: "sakasolution.com",
   url: "https://www.sakasolution.com",
   tagline: "Smart Solutions. Real Impact.",
-  description: "Business system dan ERP, business intelligence, data analytics, workflow automation, dan AI untuk membantu bisnis bekerja lebih rapi, terlihat, dan efisien.",
+  description: "Solusi IT dan pengadaan berbasis pesanan untuk kebutuhan bisnis, dengan pengembangan lini building maintenance dan minor construction secara bertahap.",
   locale: "id-ID",
-  contact: { email: "contact@sakasolution.com", whatsapp: "0811134377", whatsappLink: "62811134377", address: "Tangerang, Indonesia" },
-  socials: { linkedin: "https://www.linkedin.com/company/sakasolution", instagram: "https://www.instagram.com/saka.company" },
+  contact: { email: "contact@sakasolution.com", whatsapp: "0811134377", whatsappLink: "62811134377", address: "Ruko Grand Pasar Minggu, Jl. Rawa Bambu Raya No. 88L, Pasar Minggu, Jakarta Selatan, DKI Jakarta 12520", officeNote: "Registered office (virtual office). Bukan lokasi walk-in pelanggan." },
+  socials: { linkedin: "https://www.linkedin.com/company/saka-companies/", instagram: "https://www.instagram.com/sakasolusindo/" },
 } as const;
 
 export const nav = [
-  { label: "Beranda", href: "/" }, { label: "Layanan", href: "/services" }, { label: "Portofolio", href: "/portfolio" }, { label: "Insights", href: "/insights" }, { label: "Tentang Kami", href: "/about" }, { label: "Kontak", href: "/contact" },
+  { label: "Beranda", href: "/" }, { label: "Produk & Layanan", href: "/services" }, { label: "Portofolio", href: "/portfolio" }, { label: "Insights", href: "/insights" }, { label: "Tentang Kami", href: "/about" }, { label: "Kontak", href: "/contact" },
 ] as const;
 
 export const credibilityPillars = [

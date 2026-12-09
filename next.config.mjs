@@ -6,6 +6,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...["gcn-corporate-website", "gcn-management-system-erp", "dbi-erp-mis"].map(slug => ({ source: "/portfolio/" + slug, destination: "/portfolio", permanent: false })),
+      ...["erp", "ai-automation", "system-integration", "it-consulting", "managed-it"].map(slug => ({ source: "/services/" + slug, destination: "/services", permanent: false })),
       { source: "/layanan", destination: "/services", permanent: true },
       { source: "/layanan/:slug*", destination: "/services/:slug*", permanent: true },
       { source: "/tentang-kami", destination: "/about", permanent: true },

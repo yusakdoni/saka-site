@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return {};
-  return { title: article.title, description: article.excerpt };
+  return { title: article.title, description: article.excerpt, alternates: { canonical: `/insights/${slug}` } };
 }
 
 export default async function ArticleDetailPage({ params }: Props) {

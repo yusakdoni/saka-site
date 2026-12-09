@@ -28,7 +28,7 @@ export const portfolio: PortfolioItem[] = [
     result: "SAKA memiliki website live untuk menjelaskan layanan, menunjukkan implementasi nyata, menerima inquiry, dan membantu calon klien memulai konsultasi.",
     technology: ["Next.js", "TypeScript", "Tailwind CSS", "Resend", "AI API"],
     liveUrl: "https://www.sakasolution.com",
-    availability: "Live",
+    availability: "Internal",
     status: "published",
   },
   {
@@ -44,7 +44,7 @@ export const portfolio: PortfolioItem[] = [
     technology: ["Next.js 14", "React", "TypeScript", "Tailwind CSS", "Resend"],
     liveUrl: "https://www.gcnusantara.com",
     availability: "Live",
-    status: "published",
+    status: "draft",
   },
   {
     slug: "gcn-management-system-erp",
@@ -59,7 +59,7 @@ export const portfolio: PortfolioItem[] = [
     technology: ["React 19", "FastAPI", "MongoDB", "Recharts", "JWT / RBAC"],
     liveUrl: "https://mis.gcnusantara.com",
     availability: "Live",
-    status: "published",
+    status: "draft",
   },
   {
     slug: "dbi-erp-mis",

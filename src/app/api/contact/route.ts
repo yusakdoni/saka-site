@@ -73,8 +73,8 @@ export async function POST(req: NextRequest) {
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL || "contact@sakasolution.com";
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+    const toEmail = process.env.CONTACT_TO_EMAIL || process.env.SALES_EMAIL || "contact@sakasolution.com";
+    const fromEmail = process.env.CONTACT_FROM_EMAIL || process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
 
     if (!apiKey) {
       console.error("RESEND_API_KEY is not configured.");
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
     const { error } = await resend.emails.send({
       from: fromEmail,
       to: toEmail,
-      reply_to: payload.email,
+      replyTo: payload.email,
       subject: `[Lead Baru] ${safeCompany} — ${safeNeedType}`,
       text: [
         `Nama: ${payload.name}`,

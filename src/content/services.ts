@@ -19,7 +19,7 @@ export interface Service {
   featured: boolean;
 }
 
-export const services: Service[] = [
+const legacyServices: Service[] = [
   {
     slug: "erp",
     icon: "layout-dashboard",
@@ -297,6 +297,13 @@ export const services: Service[] = [
     featured: false,
   },
 ];
+
+// Only publish limited, scope-controlled offers; keep legacy records for internal reference.
+export const services: Service[] = legacyServices.filter(s => ["web-development", "business-intelligence", "it-procurement"].includes(s.slug)).map(s => {
+  if (s.slug === "web-development") return {...s, title: "Corporate Website Development", featured: true, shortDescription: "Website profil perusahaan dan jalur inquiry dengan scope serta hasil yang disepakati.", heroDescription: "Website perusahaan untuk memperjelas layanan dan memudahkan calon pelanggan menghubungi Anda.", solution: "Mulai dari struktur konten, desain responsif dan halaman profil hingga tautan kontak. Integrasi tambahan hanya setelah validasi teknis.", capabilities: ["Halaman profil dan layanan", "Navigasi responsif", "Metadata SEO dasar", "Tautan kontak dan WhatsApp", "Dokumentasi handover"], benefit: "Kehadiran digital yang jelas dan mudah diperbarui.", faq: []};
+  if (s.slug === "business-intelligence") return {...s, title: "Dashboard & Reporting", featured: true, shortDescription: "Diskusi awal untuk laporan dan dashboard dari data yang tersedia; kelayakan diuji sebelum proposal.", heroDescription: "Mulai dari satu sumber data dan kebutuhan laporan terukur.", solution: "Validasi sumber data, definisi KPI dan contoh dashboard sebelum menyepakati implementasi. Integrasi kompleks memerlukan evaluasi spesialis.", capabilities: ["Pemetaan kebutuhan laporan", "Definisi KPI", "Contoh dashboard dari data yang disepakati"], benefit: "Visibilitas metrik yang lebih jelas.", faq: []};
+  return {...s, title: "IT Equipment & Office Supplies", featured: true, shortDescription: "Pengadaan perangkat IT berbasis pesanan; spesifikasi, stok, garansi, dan waktu pengiriman dikonfirmasi saat penawaran.", heroDescription: "Sampaikan daftar kebutuhan dan spesifikasi untuk proses sourcing berbasis order.", solution: "Kami meninjau kebutuhan dan meminta konfirmasi supplier sebelum penawaran. Instalasi tidak termasuk kecuali telah disepakati dengan partner yang sesuai.", capabilities: ["Laptop, desktop, monitor", "Printer dan scanner", "Tinta dan toner", "Aksesori dan perangkat jaringan", "Lisensi software resmi"], process: [{step:"Kebutuhan",description:"Konfirmasi spesifikasi dan jumlah."},{step:"Sourcing",description:"Konfirmasi ketersediaan, garansi dan lead time."},{step:"Penawaran",description:"Sepakati harga dan ketentuan pengiriman sebelum order."}], benefit: "Pengadaan sesuai kebutuhan tanpa klaim stok yang belum dikonfirmasi.", faq: []};
+});
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);

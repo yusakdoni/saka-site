@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        accent: "#1A56DB",
+        accent: "#004AAD",
         cobalt: "#0052CC",
         navy: "#07152E",
         ink: "#101828",

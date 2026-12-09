@@ -1,19 +1,16 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { site } from "@/content/site";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 const needTypes = [
-  "Sistem ERP",
-  "Web Development",
-  "Business Intelligence",
-  "AI & Automation",
-  "System Integration",
-  "IT Consulting",
-  "Managed IT Services",
-  "IT Procurement",
+  "IT Solutions — Corporate Website",
+  "IT Solutions — Dashboard & Reporting",
+  "General Procurement & Trading",
+  "Building Maintenance — Inquiry only",
   "Lainnya",
 ];
 
@@ -77,7 +74,7 @@ export default function ContactForm() {
         <CheckCircle2 className="text-accent" size={40} />
         <h3 className="text-lg font-semibold text-ink">Pesan Anda telah terkirim</h3>
         <p className="max-w-sm text-sm text-muted">
-          Terima kasih. Tim kami akan menghubungi Anda dalam 1–2 hari kerja untuk menjadwalkan konsultasi awal.
+          Terima kasih. Tim kami akan meninjau kebutuhan Anda dan menghubungi Anda untuk tindak lanjut.
         </p>
         <button type="button" onClick={() => setStatus("idle")} className="mt-2 text-sm font-medium text-accent hover:underline">
           Kirim pesan lain
@@ -87,7 +84,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
@@ -123,8 +120,10 @@ export default function ContactForm() {
         </div>
       )}
 
+      <p className="text-xs text-muted">Data digunakan untuk menanggapi inquiry. Jangan sertakan informasi rahasia.</p>
+      <a className="block text-sm font-semibold text-accent" href={`https://wa.me/${site.contact.whatsappLink}?text=${encodeURIComponent("Halo SAKA, saya ingin meminta penawaran.")}`}>Alternatif: WhatsApp SAKA</a>
       <button type="submit" disabled={status === "loading"} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt disabled:opacity-60 md:w-auto">
-        {status === "loading" ? <><Loader2 size={18} className="animate-spin" />Mengirim...</> : "Kirim Pesan"}
+        {status === "loading" ? <><Loader2 size={18} className="animate-spin" />Mengirim...</> : "Request Quotation"}
       </button>
 
       <style jsx>{`
