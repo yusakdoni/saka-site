@@ -59,6 +59,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             </p>
           ))}
         </div>
+        <aside className="mt-10 rounded-xl2 border border-line bg-soft p-6"><h2 className="mb-3 text-xl font-semibold text-ink">Lanjutkan dengan kebutuhan bisnis Anda</h2><ul className="space-y-2 text-accent"><li><Link href="/services/web-development">Website company profile</Link></li><li><Link href="/services/business-intelligence">Dashboard KPI dan reporting</Link></li><li><Link href="/services/it-procurement">Pengadaan perangkat IT</Link></li><li><Link href="/contact">Request Quotation →</Link></li></ul></aside>
       </div>
     </article>
   );

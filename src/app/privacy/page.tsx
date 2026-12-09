@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 
         <div className="space-y-8 text-sm leading-relaxed text-muted">
           <p>
-            Terakhir diperbarui: Januari 2026. Kebijakan ini menjelaskan bagaimana {site.name}{" "}
+            Terakhir diperbarui: 9 Desember 2026. Kebijakan ini menjelaskan bagaimana {site.name}{" "}
             (&quot;SAKA&quot;, &quot;kami&quot;) mengumpulkan, menggunakan, dan melindungi informasi
             yang Anda berikan melalui {site.domain}.
           </p>
@@ -49,8 +49,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="mb-2 text-lg font-semibold text-ink">4. Cookie &amp; Analitik</h2>
             <p>
-              Situs ini dapat menggunakan alat analitik (seperti Vercel Analytics atau Google
-              Analytics) untuk memahami penggunaan situs secara agregat dan anonim.
+              Google Analytics dapat diaktifkan jika konfigurasi tersedia dan pengunjung memilih mengizinkan analitik. Event hanya mencatat interaksi halaman dan tindakan konversi, bukan isi formulir, nama, email atau nomor WhatsApp. Analitik tidak diperlukan untuk menggunakan formulir. Pilihan dapat diubah dengan menghapus data situs di browser.
             </p>
           </section>
 

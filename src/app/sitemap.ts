@@ -5,7 +5,7 @@ import { portfolio } from "@/content/portfolio";
 import { articles } from "@/content/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/services", "/portfolio", "/insights", "/about", "/contact", "/privacy", "/links"].map(
+  const staticRoutes = ["", "/services", "/portfolio", "/insights", "/about", "/contact", "/privacy", "/links", "/services/facility-inquiry"].map(
     (path) => ({
       url: `${site.url}${path}`,
       lastModified: new Date(),

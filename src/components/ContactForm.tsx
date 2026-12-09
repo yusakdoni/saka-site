@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { trackConversion } from "@/components/Analytics";
 import { site } from "@/content/site";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
@@ -60,6 +61,7 @@ export default function ContactForm() {
       }
 
       setStatus("success");
+      trackConversion("generate_lead");
       form.reset();
       formStartRef.current = Date.now();
     } catch (err) {
@@ -70,7 +72,7 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl2 border border-line bg-soft p-10 text-center">
+      <div role="status" className="flex flex-col items-center gap-3 rounded-xl2 border border-line bg-soft p-10 text-center">
         <CheckCircle2 className="text-accent" size={40} />
         <h3 className="text-lg font-semibold text-ink">Pesan Anda telah terkirim</h3>
         <p className="max-w-sm text-sm text-muted">
@@ -114,7 +116,7 @@ export default function ContactForm() {
       </Field>
 
       {status === "error" && (
-        <div className="flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <div role="alert" className="flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700">
           <AlertCircle size={18} className="mt-0.5 shrink-0" />
           <span>{errorMessage}</span>
         </div>
@@ -122,7 +124,7 @@ export default function ContactForm() {
 
       <p className="text-xs text-muted">Data digunakan untuk menanggapi inquiry. Jangan sertakan informasi rahasia.</p>
       <a className="block text-sm font-semibold text-accent" href={`https://wa.me/${site.contact.whatsappLink}?text=${encodeURIComponent("Halo SAKA, saya ingin meminta penawaran.")}`}>Alternatif: WhatsApp SAKA</a>
-      <button type="submit" disabled={status === "loading"} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt disabled:opacity-60 md:w-auto">
+      <button data-conversion="quotation" type="submit" disabled={status === "loading"} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt disabled:opacity-60 md:w-auto">
         {status === "loading" ? <><Loader2 size={18} className="animate-spin" />Mengirim...</> : "Request Quotation"}
       </button>
 
