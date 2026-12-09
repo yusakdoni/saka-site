@@ -10,14 +10,15 @@ import ServiceCard from "@/components/ServiceCard";
 type Props = { params: Promise<{ slug: string }> };
 
 const seoTitles: Record<string, string> = {
+  "web-development": "Jasa Pembuatan Website Company Profile Perusahaan",
+  "business-intelligence": "Dashboard KPI & Laporan Bisnis",
+  "it-procurement": "Pengadaan Laptop, Printer & Perangkat IT Perusahaan",
+};
 
-  "web-development": "Jasa Pembuatan Website Perusahaan & Web Development",
-  "business-intelligence": "Dashboard & Reporting — Validasi Kebutuhan",
-  "ai-automation": "Jasa AI & Otomatisasi Bisnis untuk Perusahaan",
-  "system-integration": "Jasa Integrasi Sistem & API Perusahaan",
-  "it-consulting": "Konsultan IT Perusahaan & Digitalisasi Bisnis",
-  "managed-it": "Managed IT Services & Maintenance Sistem Perusahaan",
-  "it-procurement": "Jasa Pengadaan Perangkat IT untuk Perusahaan",
+const seoDescriptions: Record<string, string> = {
+  "web-development": "Diskusikan website company profile responsif untuk perusahaan Anda, dengan halaman layanan, SEO dasar, WhatsApp, dan jalur permintaan penawaran.",
+  "business-intelligence": "Diskusikan kebutuhan dashboard KPI dan laporan bisnis dari sumber data yang tersedia. Mulai dengan validasi data dan ruang lingkup.",
+  "it-procurement": "Ajukan RFQ pengadaan laptop, komputer, printer, dan aksesori IT untuk kantor. Spesifikasi, stok, garansi, dan pengiriman dikonfirmasi saat penawaran.",
 };
 
 export function generateStaticParams() { return services.map((s) => ({ slug: s.slug })); }
@@ -30,9 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${site.url}/services/${slug}`;
   return {
     title,
-    description: service.shortDescription,
+    description: seoDescriptions[slug] ?? service.shortDescription,
     alternates: { canonical: url },
-    openGraph: { title, description: service.shortDescription, url, type: "website" },
+    openGraph: { title, description: seoDescriptions[slug] ?? service.shortDescription, url, type: "website" },
   };
 }
 
@@ -46,10 +47,12 @@ export default async function ServiceDetailPage({ params }: Props) {
     description: service.shortDescription, provider: { "@type": "Organization", name: site.name, url: site.url },
     areaServed: { "@type": "Country", name: "Indonesia" }, url: `${site.url}/services/${slug}`,
   };
+  const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Beranda",item:site.url},{"@type":"ListItem",position:2,name:"Produk & Layanan",item:site.url+"/services"},{"@type":"ListItem",position:3,name:service.title,item:site.url+"/services/"+slug}]};
   const faqSchema = service.faq.length ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: service.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) } : null;
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
     {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
     <section className="border-b border-line bg-soft"><div className="container-page py-16 md:py-24"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent"><ServiceIcon icon={service.icon} size={24}/></div><h1 className="mb-4 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">{seoTitles[slug] ?? service.title}</h1><p className="max-w-2xl text-base leading-relaxed text-muted md:text-lg">{service.heroDescription}</p><a href={`https://wa.me/${site.contact.whatsappLink}?text=${encodeURIComponent("Halo SAKA, saya ingin mendiskusikan " + service.title)}`} className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-cobalt">Discuss Your Requirements<ArrowRight size={16}/></a></div></section>
     <section className="section-y"><div className="container-page grid gap-16 lg:grid-cols-3"><div className="space-y-12 lg:col-span-2">

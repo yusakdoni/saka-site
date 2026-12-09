@@ -7,7 +7,7 @@ import { generalFaq } from "@/content/faq";
 export const metadata: Metadata = {
   title: "Kontak & Permintaan Penawaran",
   alternates: { canonical: "/contact" },
-  description: "Ceritakan kebutuhan bisnis Anda dan konsultasikan solusi teknologi yang tepat bersama SAKA.",
+  description: "Ajukan permintaan penawaran website company profile, dashboard bisnis atau pengadaan perangkat IT melalui formulir, email atau WhatsApp SAKA.",
 };
 
 export default function ContactPage() {

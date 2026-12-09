@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Solusi IT & Pengadaan Bisnis | SAKA Jakarta", template: `%s | ${site.shortName}` },
+  title: { default: "Website Perusahaan, Dashboard & Pengadaan IT | SAKA Jakarta", template: `%s | ${site.shortName}` },
   description: site.description,
   applicationName: site.name,
 
